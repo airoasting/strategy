@@ -1523,3 +1523,144 @@ body.no-scroll { overflow: hidden; }
   font-variant-numeric: tabular-nums;
 }
 .card-num, .chip-count, .cat-head .cat-count, .footer-count { font-weight: 700; }
+
+/* =====================================================
+   처음 온 사람을 위한 4단계 안내 (동작: js/guide.js)
+   같은 조각이 흩어짐, 나무, 막대, 도구, 피라미드로 자리를 옮긴다
+   ===================================================== */
+.start-guide { padding: 0 0 56px; animation: fadeUp 0.5s 0.17s ease both; }
+.start-guide button { font-family: var(--sans); }
+.start-guide button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+/* 가는 획이 사라지지 않도록 Bodoni의 작은 글자용 굵기를 쓴다 */
+.gs-head h2, .gs-num, .gs-bar span, .gs-piece { font-variation-settings: 'opsz' 6; }
+.gs-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px 32px; margin: 0 0 20px; }
+.gs-head h2 { margin: 0; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.8px; color: var(--ink); }
+.gs-head p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.gs-worries { display: flex; flex-wrap: wrap; gap: 8px; }
+.gs-worry {
+  padding: 9px 16px; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer;
+  background: var(--canvas); border: 2px solid var(--outline); border-radius: var(--r-pill);
+  transition: background 0.15s ease;
+}
+.gs-worry:hover { background: var(--surface-cream-strong); }
+.gs-worry[aria-pressed="true"] { background: var(--outline); color: var(--canvas); }
+
+.gs-box { border: 2px solid var(--outline); border-radius: 26px; background: var(--surface-card); overflow: hidden; box-shadow: 0 4px 0 rgba(26, 26, 26, 0.10); }
+
+.gs-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 2px solid var(--outline); }
+.gs-steps li + li { border-left: 2px solid var(--outline); }
+.gs-step {
+  display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; padding: 14px 18px;
+  font-size: 15px; font-weight: 600; line-height: 1.35; text-align: left; color: var(--muted);
+  background: var(--canvas); border: 0; cursor: pointer; transition: background 0.25s ease, color 0.15s ease;
+}
+.start-guide .gs-step:focus-visible { outline-offset: -5px; }
+.gs-step:hover { color: var(--ink); }
+.gs-step[aria-current] { background: var(--lime); color: var(--ink); }
+.gs-step.is-past { color: var(--ink); }
+.gs-num { flex: none; font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1; }
+
+.gs-stage { position: relative; height: 360px; overflow: hidden; --px: 0; --py: 0; }
+.gs-stage::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 6px;
+  background: var(--coral); transform: scaleX(0); transform-origin: left;
+}
+.gs-stage.is-timing::after { animation: gsTimer 30s linear both; }
+@keyframes gsTimer { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+.gs-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gs-lines path { fill: none; stroke: var(--outline); stroke-width: 2; stroke-dasharray: 1; animation: gsDraw 0.5s 0.45s ease both; }
+@keyframes gsDraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.gs-piece {
+  position: absolute; left: 0; top: 0; margin: 0; padding: 4px 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-family: var(--sans); font-size: 15px; font-weight: 600; line-height: 1.3; text-align: center; color: var(--outline);
+  border: 2px solid var(--outline); border-radius: 14px; background: var(--surface-card);
+  translate: calc(var(--px) * var(--drift, 0px)) calc(var(--py) * var(--drift, 0px));
+  transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.4, 1) calc(var(--i) * 28ms),
+              width 0.5s ease calc(var(--i) * 28ms), height 0.5s ease calc(var(--i) * 28ms),
+              translate 0.35s ease-out, background 0.3s ease, opacity 0.3s ease, box-shadow 0.15s ease;
+}
+.gs-piece:disabled { cursor: default; }
+.gs-piece.is-out { transition-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5); transition-duration: 0.5s; pointer-events: none; }
+.gs-q { z-index: 2; font-size: 18px; font-weight: 700; background: var(--lime); }
+.gs-leaf.gs-side-0, .gs-bar.gs-side-0 { background: var(--yellow); }
+.gs-leaf.gs-side-1, .gs-bar.gs-side-1 { background: var(--sky); }
+.gs-label { text-wrap: balance; }
+.gs-tag { font-size: 12px; font-weight: 600; opacity: 0.72; }
+.gs-tag:empty { display: none; }
+
+/* 1. 흩어진 고민 */
+.gs-stage[data-state="1a"] .gs-piece { --drift: 26px; }
+.gs-stage[data-state="1a"] .gs-piece:nth-of-type(odd) { --drift: -34px; }
+.gs-stage[data-state="1a"] .gs-q { --drift: 10px; }
+
+/* 2. 고르기 */
+.gs-stage[data-state="2a"] .gs-leaf { cursor: pointer; font-size: 16px; }
+.gs-stage[data-state="2a"] .gs-leaf:hover { box-shadow: 0 5px 0 rgba(26, 26, 26, 0.18); }
+.gs-stage[data-state="2a"] .gs-leaf.is-picked { background: var(--outline); color: var(--canvas); }
+.gs-stage[data-state="2b"] .gs-leaf.is-picked { box-shadow: 0 0 0 3px var(--outline); }
+.gs-leaf.is-minor { opacity: 0.42; }
+.gs-bar {
+  position: absolute; height: 26px; border: 2px solid var(--outline); border-radius: 6px;
+  opacity: 0; transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+.gs-bar.is-on { opacity: 1; transform: none; transition: transform 0.7s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.1s 0.45s; }
+.gs-bar.is-on.is-minor { opacity: 0.42; }
+.gs-bar span { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 10px; font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--ink); }
+
+/* 3. 도구 */
+.gs-tool { background: var(--tool-color); overflow: hidden; font-size: 18px; font-weight: 700; }
+.gs-stage[data-state="3a"] .gs-tool { cursor: pointer; }
+.gs-stage[data-state="3a"] .gs-tool:hover { box-shadow: 0 7px 0 rgba(26, 26, 26, 0.18); }
+.gs-thumb { display: block; width: 100%; padding: 6px; margin-bottom: 8px; background: var(--surface-card); border: 2px solid var(--outline); border-radius: 9px; pointer-events: none; }
+.gs-thumb svg { display: block; width: 100%; height: auto; }
+.gs-stage:not([data-state="3a"]) .gs-thumb { display: none; }
+
+/* 4. 피라미드 */
+.gs-stage[data-state="4a"] .gs-piece { font-size: 17px; }
+.gs-stage[data-state="4a"] .gs-q { font-size: 20px; }
+
+.gs-stage.no-anim * { transition: none !important; }
+
+.gs-foot { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; min-height: 108px; padding: 20px 24px; border-top: 2px solid var(--outline); background: var(--canvas); }
+.gs-desc { margin: 0; font-size: 17px; font-weight: 500; line-height: 1.6; color: var(--ink); }
+.gs-note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.gs-actions { flex: none; display: flex; align-items: center; gap: 20px; }
+.gs-main {
+  min-width: 176px; padding: 13px 24px; font-size: 15px; font-weight: 700; cursor: pointer;
+  color: var(--outline); background: var(--coral); border: 2px solid var(--outline); border-radius: var(--r-pill);
+  box-shadow: 0 4px 0 var(--outline); transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.gs-main:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--outline); }
+.gs-main:active { transform: translateY(4px); box-shadow: 0 0 0 var(--outline); }
+.gs-sub { padding: 8px 0; font-size: 14px; font-weight: 600; color: var(--ink); background: none; border: 0; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.gs-sub:hover { color: var(--primary-active); }
+
+@media (max-width: 900px) {
+  .gs-stage { height: 344px; }
+  .gs-steps { grid-template-columns: repeat(2, 1fr); }
+  .gs-steps li:nth-child(3) { border-left: 0; }
+  .gs-steps li:nth-child(n+3) { border-top: 2px solid var(--outline); }
+  .gs-foot { flex-direction: column; align-items: stretch; }
+  .gs-actions { justify-content: space-between; }
+}
+@media (max-width: 760px) {
+  .start-guide { padding-bottom: 32px; }
+  .gs-head h2 { font-size: 24px; }
+  .gs-head p { font-size: 14px; }
+  .gs-head { gap: 12px; margin-bottom: 14px; }
+  .gs-worries { flex-wrap: nowrap; gap: 6px; }
+  .gs-worry { padding: 8px 9px; font-size: 12px; white-space: nowrap; }
+  .gs-step { gap: 9px; padding: 11px 12px; font-size: 13.5px; }
+  .gs-num { font-size: 21px; }
+  .gs-piece, .gs-stage[data-state="2a"] .gs-leaf { font-size: 13.5px; padding: 4px 6px; }
+  .gs-q { font-size: 16px; }
+  .gs-stage[data-state="4a"] .gs-piece { font-size: 15px; }
+  .gs-stage[data-state="4a"] .gs-q { font-size: 17px; }
+  .gs-desc { font-size: 15px; }
+  .gs-foot { min-height: 168px; gap: 14px; padding: 18px; justify-content: space-between; }
+  .gs-main { min-width: 0; padding: 12px 20px; }
+}

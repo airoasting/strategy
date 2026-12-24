@@ -73,6 +73,42 @@
     </div>
   </header>
 
+  <!-- 처음 온 사람을 위한 4단계 안내 (동작: js/guide.js) -->
+  <section class="start-guide" id="start-guide" aria-labelledby="start-guide-title">
+    <div class="container">
+      <div class="gs-head">
+        <div>
+          <h2 id="start-guide-title">처음이라면 이 4단계로</h2>
+          <p>고민 하나가 답이 되는 과정을 직접 움직여 보세요.</p>
+        </div>
+        <div class="gs-worries" role="group" aria-label="예시 고민 고르기">
+          <button class="gs-worry" type="button" aria-pressed="true">이익이 줄었어요</button>
+          <button class="gs-worry" type="button" aria-pressed="false">신제품이 안 팔려요</button>
+          <button class="gs-worry" type="button" aria-pressed="false">출시가 늦어져요</button>
+        </div>
+      </div>
+      <div class="gs-box">
+        <ol class="gs-steps">
+          <li><button class="gs-step" type="button" aria-current="step"><span class="gs-num">1</span><span>문제를 쪼갭니다</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">2</span><span>중요한 것만 남깁니다</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">3</span><span>맞는 도구로 파고듭니다</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">4</span><span>결론부터 말합니다</span></button></li>
+        </ol>
+        <div class="gs-stage" role="group" aria-label="단계별로 움직이는 조각"></div>
+        <div class="gs-foot">
+          <div class="gs-caption" aria-live="polite">
+            <p class="gs-desc"></p>
+            <p class="gs-note" hidden>숫자와 답은 설명을 위한 예시입니다.</p>
+          </div>
+          <div class="gs-actions">
+            <button class="gs-sub" type="button"></button>
+            <button class="gs-main" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Filter band -->
   <section class="filters" id="categories">
     <div class="container">
@@ -164,5 +200,6 @@
   <script src="data/frameworks.js"></script>
   <script src="js/visualizations.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/guide.js"></script>
 </body>
 </html>
