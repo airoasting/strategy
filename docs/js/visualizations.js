@@ -1449,7 +1449,7 @@ window.VIZ = (() => {
         <circle cx="60" cy="350" r="5" fill="${PRIMARY}"/>
         <text x="76" y="355" font-size="12" fill="${BODY}">Collectively Exhaustive · 누락 없음. A + B + ··· = 핵심 질문 전체를 커버해야 합니다.</text>
       </svg>
-      <div class="viz-caption">핵심 질문 → MECE 분해 → 가설 수립 → 검증 순서로 문제를 해결합니다</div>
+      <div class="viz-caption">핵심 질문 → MECE 분해 → 우선순위 → 가설 수립 → 검증 순서로 문제를 해결합니다</div>
     </div>`;
   };
 
