@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>전략 도구 | AI ROASTING</title>
+  <title>전략 프레임워크 | AI ROASTING</title>
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="apple-touch-icon" href="assets/logo.png" />
-  <meta name="description" content="컨설팅 현장에서 가장 많이 쓰이는 70개 전략 사고 도구를 카테고리별로 정리한 에디토리얼 갤러리." />
+  <meta name="description" content="컨설팅 현장에서 가장 많이 쓰이는 전략 프레임워크 70개를 카테고리별로 정리한 에디토리얼 갤러리." />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,7 +27,10 @@
         </span>
         <span class="brand-text">STRATEGY FRAMEWORKS<span class="brand-secondary"> <span class="brand-sep">|</span> AI ROASTING</span></span>
       </a>
-      <input type="search" id="search-input" class="search-input nav-search" placeholder="프레임워크 검색…" autocomplete="off" />
+      <div class="nav-search-box">
+        <input type="search" id="search-input" class="search-input nav-search" placeholder="이름이나 상황으로 검색 (예: 신사업)" autocomplete="off" role="combobox" aria-label="프레임워크 검색" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list" />
+        <div class="search-results" id="search-results" role="listbox" aria-label="검색 결과" hidden></div>
+      </div>
       <div class="nav-right">
         <a href="https://github.com/airoasting/strategy/" target="_blank" rel="noopener" class="btn-github" aria-label="GitHub 저장소 열기">
           <svg class="gh-mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.2 11.19.6.11.82-.25.82-.56v-2c-3.34.71-4.04-1.58-4.04-1.58-.55-1.36-1.34-1.73-1.34-1.73-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.83 0-1.29.47-2.34 1.24-3.17-.12-.3-.54-1.52.12-3.16 0 0 1.01-.32 3.3 1.21a11.6 11.6 0 0 1 6.01 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.64.24 2.86.12 3.16.77.83 1.24 1.88 1.24 3.17 0 4.53-2.81 5.53-5.49 5.82.43.36.82 1.09.82 2.2v3.26c0 .31.22.68.83.56A12.02 12.02 0 0 0 24 12.29C24 5.78 18.63.5 12 .5z"/></svg>
@@ -44,7 +47,8 @@
   <!-- Mobile menu -->
   <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-inner">
-      <input type="search" id="mobile-search" class="search-input mobile-search" placeholder="프레임워크 검색…" autocomplete="off" />
+      <input type="search" id="mobile-search" class="search-input mobile-search" placeholder="이름이나 상황으로 검색 (예: 신사업)" autocomplete="off" role="combobox" aria-label="프레임워크 검색" aria-expanded="false" aria-controls="mobile-search-results" aria-autocomplete="list" />
+      <div class="search-results is-inline" id="mobile-search-results" role="listbox" aria-label="검색 결과" hidden></div>
       <div class="mobile-menu-label">카테고리</div>
       <div class="mobile-filter-chips" id="mobile-filter-chips"></div>
     </div>
@@ -57,51 +61,55 @@
         <p class="hero-eyebrow">70 Strategy Frameworks</p>
         <h1>
           가장 중요한 비즈니스 <br class="br-m"/>질문에<br class="br-d"/>
-          답하는 <br class="br-m"/><em>70가지 전략 도구</em>
+          답하는 <br class="br-m"/><em>70가지 전략 프레임워크</em>
         </h1>
         <p class="hero-sub">비즈니스 현장에서 자주 쓰는 전략 프레임워크를 6개 카테고리로 정리했습니다.</p>
       </div>
-      <div class="hero-demo" role="region" aria-label="상황별 프레임워크 추천 미리보기">
-        <p class="hero-demo-label"><span class="chip-dot" style="background:var(--primary)"></span>AI 추천 미리보기</p>
-        <p class="hero-demo-title">어떤 상황인지 한 줄로 떠올려 보세요</p>
-        <button class="hero-demo-q" type="button" data-demo="11">신사업, 시장부터 보고 싶어요<span class="arr">→</span></button>
-        <button class="hero-demo-q" type="button" data-demo="47">팀 동기부여가 잘 안 돼요<span class="arr">→</span></button>
-        <button class="hero-demo-q" type="button" data-demo="66">프로젝트 일정이 자꾸 밀려요<span class="arr">→</span></button>
-        <button class="hero-demo-q" type="button" data-demo="62">조직이 변화에 저항해요<span class="arr">→</span></button>
-        <p class="hero-demo-foot">예시를 누르면 추천 도구가 바로 열립니다. 어떤 상황이든 추천받으려면 <a href="#cta">AI 스킬 →</a></p>
+      <div class="hero-demo" role="region" aria-label="상황별 바로가기">
+        <p class="hero-demo-label">상황별 바로가기</p>
+        <p class="hero-demo-title">지금 상황과 가까운 항목을 고르세요.</p>
+        <button class="hero-demo-q" type="button" data-demo="31">이익이 줄어든 원인을 찾아야 합니다<span class="arr">→</span></button>
+        <button class="hero-demo-q" type="button" data-demo="11">신사업 시장을 검토해야 합니다<span class="arr">→</span></button>
+        <button class="hero-demo-q" type="button" data-demo="66">프로젝트 일정이 계속 밀립니다<span class="arr">→</span></button>
+        <button class="hero-demo-q" type="button" data-demo="62">조직이 변화에 저항합니다<span class="arr">→</span></button>
+        <button class="hero-demo-q" type="button" data-finder>다른 문제를 찾고 있습니다<span class="arr">→</span></button>
+        <p class="hero-demo-foot">처음이라면 <a href="#start-guide">5단계 안내</a>부터 시작하세요.</p>
       </div>
     </div>
   </header>
 
-  <!-- 처음 온 사람을 위한 4단계 안내 (동작: js/guide.js) -->
+  <!-- 처음 온 사람을 위한 5단계 안내 (동작: js/guide.js) -->
   <section class="start-guide" id="start-guide" aria-labelledby="start-guide-title">
     <div class="container">
       <div class="gs-head">
         <div>
-          <h2 id="start-guide-title">처음이라면 이 4단계로</h2>
-          <p>고민 하나가 답이 되는 과정을 직접 움직여 보세요.</p>
+          <h2 id="start-guide-title">문제 해결, 5단계로 시작하세요</h2>
+          <p class="gs-lead">가상의 예시로 전체 과정을 확인하세요.</p>
         </div>
-        <div class="gs-worries" role="group" aria-label="예시 고민 고르기">
-          <button class="gs-worry" type="button" aria-pressed="true">이익이 줄었어요</button>
-          <button class="gs-worry" type="button" aria-pressed="false">신제품이 안 팔려요</button>
-          <button class="gs-worry" type="button" aria-pressed="false">출시가 늦어져요</button>
+        <div class="gs-worries" role="group" aria-label="예시 또는 내 문제 고르기">
+          <button class="gs-worry" type="button" aria-pressed="true">이익 감소</button>
+          <button class="gs-worry" type="button" aria-pressed="false">신제품 판매 부진</button>
+          <button class="gs-worry" type="button" aria-pressed="false">출시 지연</button>
+          <button class="gs-mine" type="button" aria-pressed="false">내 문제</button>
         </div>
       </div>
       <div class="gs-box">
         <ol class="gs-steps">
-          <li><button class="gs-step" type="button" aria-current="step"><span class="gs-num">1</span><span>문제를 쪼갭니다</span></button></li>
-          <li><button class="gs-step" type="button"><span class="gs-num">2</span><span>중요한 것만 남깁니다</span></button></li>
-          <li><button class="gs-step" type="button"><span class="gs-num">3</span><span>맞는 도구로 파고듭니다</span></button></li>
-          <li><button class="gs-step" type="button"><span class="gs-num">4</span><span>결론부터 말합니다</span></button></li>
+          <li><button class="gs-step" type="button" aria-current="step"><span class="gs-num">1</span><span>문제 정의</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">2</span><span>이슈 파악</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">3</span><span>가설 수립</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">4</span><span>가설 검증</span></button></li>
+          <li><button class="gs-step" type="button"><span class="gs-num">5</span><span>결론 보고</span></button></li>
         </ol>
         <div class="gs-stage" role="group" aria-label="단계별로 움직이는 조각"></div>
         <div class="gs-foot">
           <div class="gs-caption" aria-live="polite">
             <p class="gs-desc"></p>
-            <p class="gs-note" hidden>숫자와 답은 설명을 위한 예시입니다.</p>
           </div>
           <div class="gs-actions">
             <button class="gs-sub" type="button"></button>
+            <button class="gs-sub gs-extra" type="button" hidden></button>
+            <button class="gs-sub gs-prev" type="button" hidden>이전 글 불러오기</button>
             <button class="gs-main" type="button"></button>
           </div>
         </div>
@@ -119,6 +127,8 @@
   <!-- Gallery -->
   <main class="gallery-section" id="library">
     <div class="container">
+      <h2 class="library-title">프레임워크 전체 보기</h2>
+      <p class="library-lead">처음이라면 5단계 안내에 나온 <button type="button" data-open="1">이슈 트리</button>, <button type="button" data-open="7">파레토 분석</button>, <button type="button" data-open="3">피라미드 원칙</button>부터 살펴보세요.</p>
       <div class="gallery-toolbar">
         <span class="toolbar-label">정렬</span>
         <div class="sort-group" role="group" aria-label="정렬 기준">
@@ -126,7 +136,9 @@
           <button class="sort-btn" type="button" data-sort="frequency" aria-pressed="false">사용 빈도순</button>
           <button class="sort-btn" type="button" data-sort="effectiveness" aria-pressed="false">효과성순</button>
         </div>
+        <span class="toolbar-note">별점은 조사나 통계가 아닌 참고용 값입니다. 카드의 '언제 쓰는가'를 먼저 확인하세요.</span>
       </div>
+      <p class="query-bar" id="query-bar" hidden><span></span><button type="button">검색 지우기</button></p>
       <div id="gallery" aria-live="polite"></div>
       <p id="empty-state" class="empty-state" hidden>일치하는 프레임워크가 없습니다.</p>
     </div>
@@ -137,15 +149,14 @@
     <div class="container">
       <div class="coral-callout">
         <div>
-          <h2>어떤 문제인지만 말씀하세요.<br/>맞는 도구를 바로 찾아드립니다.</h2>
+          <h2>상황을 설명하면<br/>AI가 프레임워크를 골라 드립니다.</h2>
           <p>
-            70개 프레임워크 중 지금 상황에 가장 정확한 도구 하나를 고르는 일,
-            생각보다 어렵습니다. 상황을 자연어로 설명하시면 1순위 도구와 보조 도구 한두 개,
-            그리고 첫 적용 단계까지 함께 제안드립니다.
+            Claude Code나 Codex에 설치해 쓰는 스킬입니다. 지금 상황을 문장으로 입력하면
+            가장 먼저 쓸 프레임워크와 함께 쓸 프레임워크, 첫 적용 단계까지 제안합니다.
           </p>
         </div>
         <div class="cta-row">
-          <a href="https://github.com/airoasting/strategy/" target="_blank" rel="noopener" class="btn btn-on-coral">스킬 설치하기</a>
+          <a href="https://github.com/airoasting/strategy/" target="_blank" rel="noopener" class="btn btn-on-coral">설치 방법 보기 (GitHub)</a>
         </div>
       </div>
     </div>
@@ -159,17 +170,17 @@
           <span class="brand-text">AI ROASTING <span class="brand-sep">/</span> 전략 프레임워크</span>
         </a>
         <p class="footer-tag">
-          맥킨지·베인·BCG 같은 글로벌 컨설팅 현장에서 표준으로 쓰는 전략 사고 도구 70개를 한자리에 모았습니다. 도구마다 핵심을 시각 자료로 정리했고, 상황을 말하면 알맞은 도구를 골라주는 스킬도 함께 제공합니다.
+          맥킨지·베인·BCG 같은 글로벌 컨설팅 현장에서 표준으로 쓰는 전략 프레임워크 70개를 한자리에 모았습니다. 프레임워크마다 핵심을 시각 자료로 정리했고, 상황을 설명하면 알맞은 프레임워크를 골라 주는 스킬도 함께 제공합니다.
         </p>
       </div>
       <div class="footer-col">
         <h4>카테고리</h4>
         <ul>
           <li><a href="#cat-problem-solving" data-scroll-cat="problem-solving">문제 해결·사고 도구 <span class="footer-count">11</span></a></li>
-          <li><a href="#cat-market" data-scroll-cat="market">시장·경쟁 분석 <span class="footer-count">10</span></a></li>
+          <li><a href="#cat-market" data-scroll-cat="market">시장·경쟁 분석 <span class="footer-count">13</span></a></li>
           <li><a href="#cat-marketing" data-scroll-cat="marketing">마케팅 전략 <span class="footer-count">9</span></a></li>
           <li><a href="#cat-business-model" data-scroll-cat="business-model">비즈니스 모델 <span class="footer-count">7</span></a></li>
-          <li><a href="#cat-organization" data-scroll-cat="organization">조직·인사 <span class="footer-count">17</span></a></li>
+          <li><a href="#cat-organization" data-scroll-cat="organization">조직·인사 <span class="footer-count">14</span></a></li>
           <li><a href="#cat-process" data-scroll-cat="process">프로세스·실행 <span class="footer-count">16</span></a></li>
         </ul>
       </div>
