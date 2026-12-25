@@ -2,8 +2,7 @@
   const state = {
     data: window.FRAMEWORKS_DATA,
     activeCategory: 'all',
-    query: '',
-    sort: 'default'
+    query: ''
   };
 
   const el = {
@@ -16,14 +15,6 @@
   };
 
   const SPIKE_SVG = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7z" fill="currentColor"/></svg>`;
-
-  const stars = (n) => {
-    const filled = Math.max(0, Math.min(5, Math.round(n)));
-    return (
-      '<span class="star-fill">' + '★'.repeat(filled) + '</span>' +
-      '<span class="star-empty">' + '★'.repeat(5 - filled) + '</span>'
-    );
-  };
 
   const esc = (s) =>
     String(s).replace(/[&<>"']/g, c =>
@@ -77,7 +68,6 @@
       if (btn.dataset.cat === 'all') return;
       btn.addEventListener('click', () => {
         clearSearch();
-        if (state.sort !== 'default') setSort('default');
         setActiveChip(btn.dataset.cat);
         const catId = btn.dataset.cat;
         if (closeMobile) {
@@ -109,7 +99,6 @@
       if (allBtn) {
         allBtn.addEventListener('click', () => {
           clearSearch();
-          if (state.sort !== 'default') setSort('default');
           document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-selected', 'false'));
           allBtn.setAttribute('aria-selected', 'true');
           closeMobileMenu();
@@ -129,7 +118,6 @@
     if (deskAll) {
       deskAll.addEventListener('click', () => {
         clearSearch();
-        if (state.sort !== 'default') setSort('default');
         document.querySelectorAll('.chip').forEach(b => b.setAttribute('aria-selected', 'false'));
         deskAll.setAttribute('aria-selected', 'true');
         const target = document.getElementById('library');
@@ -205,16 +193,6 @@
           <h3 class="card-title">${esc(f.name)}</h3>
           <div class="card-alt">${esc(f.altName || '')}</div>
           <p class="card-summary">${esc(f.summary)}</p>
-          <div class="card-meta">
-            <div class="meta-pair">
-              <span class="meta-label">사용 빈도</span>
-              <span class="stars" role="img" aria-label="5점 만점에 ${Math.round(f.frequency)}점">${stars(f.frequency)}</span>
-            </div>
-            <div class="meta-pair">
-              <span class="meta-label">효과성</span>
-              <span class="stars" role="img" aria-label="5점 만점에 ${Math.round(f.effectiveness)}점">${stars(f.effectiveness)}</span>
-            </div>
-          </div>
         </div>
       </button>
     `;
@@ -305,7 +283,7 @@
     // 이름과 상황 표현에서 맞은 것이 없을 때만 '언제 쓰는가'에서 맞은 것까지 보인다
     const top = rows.filter(r => r.hit === best), close = top.filter(r => r.near <= 2);
     const items = (!partial ? top : close.length ? close : top.filter(r => r.near <= 3))
-      .sort((a, b) => (b.named - a.named) || (b.weight - a.weight) || (a.depth - b.depth) || (b.f.frequency - a.f.frequency) || (a.f.id - b.f.id)).map(r => r.f);
+      .sort((a, b) => (b.named - a.named) || (b.weight - a.weight) || (a.depth - b.depth) || (a.f.id - b.f.id)).map(r => r.f);
     return { items, partial };
   };
 
@@ -397,7 +375,6 @@
     const q = state.query;
     const bar = document.getElementById('query-bar');
     bar.hidden = !q;
-    document.querySelector('.gallery-toolbar').hidden = !!q;
 
     // 검색 결과: 분류로 나누지 않고 검색창과 같은 순서로 보여 준다
     if (q) {
@@ -405,27 +382,6 @@
       bar.querySelector('span').textContent = partial ? `'${q}'의 일부 낱말만 맞는 결과 ${items.length}개` : `'${q}' 검색 결과 ${items.length}개`;
       el.empty.hidden = !!items.length;
       el.gallery.innerHTML = items.length ? `<section class="cat-section" id="cat-all"><div class="gallery">${items.map(cardHTML).join('')}</div></section>` : '';
-      bindCardClicks();
-      return;
-    }
-
-    // 정렬 모드: 카테고리 섹션 대신 단일 랭킹 그리드
-    if (state.sort !== 'default') {
-      const key = state.sort;
-      const items = state.data.frameworks
-        .slice()
-        .sort((a, b) => (b[key] - a[key]) || (b.effectiveness - a.effectiveness) || (b.frequency - a.frequency) || (a.id - b.id));
-      if (!items.length) { el.gallery.innerHTML = ''; el.empty.hidden = false; return; }
-      el.empty.hidden = true;
-      const label = key === 'frequency' ? '사용 빈도순' : '효과성순';
-      el.gallery.innerHTML = `
-        <section class="cat-section" id="cat-sorted">
-          <div class="cat-head">
-            <h3><span class="cat-dot" style="background:var(--primary)"></span>${label} 전체</h3>
-            <span class="cat-count">${items.length}개</span>
-          </div>
-          ${shortList(items, 10, label + ' 전체')}
-        </section>`;
       bindCardClicks();
       return;
     }
@@ -453,20 +409,6 @@
     el.empty.hidden = true;
     el.gallery.innerHTML = sections;
     bindCardClicks();
-  };
-
-  const setSort = (sort) => {
-    state.sort = sort;
-    document.querySelectorAll('.sort-btn').forEach(b =>
-      b.setAttribute('aria-pressed', b.dataset.sort === sort ? 'true' : 'false'));
-    renderGallery();
-    initScrollSpy();
-  };
-
-  const bindSort = () => {
-    document.querySelectorAll('.sort-btn').forEach(btn => {
-      btn.addEventListener('click', () => setSort(btn.dataset.sort));
-    });
   };
 
   const bindHeroDemo = () => {
@@ -624,17 +566,6 @@
             <button type="button" data-act="link">링크 복사</button>
           </div>
           </header>
-
-          <div class="m-ratings">
-            <div class="m-rating-item">
-              <span class="m-rating-label">사용 빈도</span>
-              <span class="stars" role="img" aria-label="5점 만점에 ${Math.round(f.frequency)}점">${stars(f.frequency)}</span>
-            </div>
-            <div class="m-rating-item">
-              <span class="m-rating-label">효과성</span>
-              <span class="stars" role="img" aria-label="5점 만점에 ${Math.round(f.effectiveness)}점">${stars(f.effectiveness)}</span>
-            </div>
-          </div>
 
           <div class="m-section">
             <h3>개요</h3>
@@ -917,7 +848,6 @@
       a.addEventListener('click', e => {
         e.preventDefault();
         clearSearch();
-        if (state.sort !== 'default') setSort('default');
         const target = document.getElementById('cat-' + a.dataset.scrollCat);
         if (target) smoothScrollTo(target, scrollOffset());
       });
@@ -935,7 +865,6 @@
     initScrollSpy();
     bindModal();
     bindSearch();
-    bindSort();
     bindHeroDemo();
     bindFooterLinks();
     initMobileMenu();

@@ -740,21 +740,6 @@ button, input, textarea { font-variation-settings: inherit; }
   color: var(--body);
   margin: 8px 0 12px;
 }
-.card-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--hairline);
-  font-size: 12px;
-  color: var(--muted);
-}
-.meta-pair { display: flex; align-items: center; gap: 8px; }
-.meta-label { font-weight: 500; }
-.stars { color: #B8701A; letter-spacing: 2px; font-size: 13px; }
-.stars .star-empty { color: var(--hairline); }
-
 .empty-state {
   text-align: center;
   color: var(--muted);
@@ -1026,25 +1011,6 @@ button, input, textarea { font-variation-settings: inherit; }
   font-weight: 400;
   margin: 0 0 24px;
 }
-
-.m-ratings {
-  display: flex;
-  gap: 32px;
-  padding: 18px 20px;
-  background: var(--surface-card);
-  border-radius: var(--r-md);
-  margin-bottom: 28px;
-}
-.m-rating-item { display: flex; flex-direction: column; gap: 4px; }
-.m-rating-label {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 11px;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.m-rating-item .stars { font-size: 14px; }
 
 .m-section { margin-bottom: 24px; }
 .m-section h3 {
@@ -1355,44 +1321,8 @@ body.no-scroll { overflow: hidden; }
 }
 
 /* =====================================================
-   v3 개선: 정렬 툴바 · 히어로 추천 데모 · 접근성 · 모션
+   v3 개선: 히어로 추천 데모 · 접근성 · 모션
    ===================================================== */
-
-/* 정렬 툴바 */
-.gallery-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0 0 28px;
-  flex-wrap: wrap;
-}
-.toolbar-label {
-  font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.sort-group { display: inline-flex; gap: 6px; flex-wrap: wrap; }
-.sort-btn {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--body);
-  background: var(--surface-card);
-  border: 1px solid transparent;
-  padding: 7px 14px;
-  border-radius: var(--r-pill);
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.sort-btn:hover { background: var(--hairline); }
-.sort-btn[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--canvas);
-}
-.sort-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
 
 /* 히어로 2단 레이아웃 + 추천 데모 */
 .hero .container { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; }
@@ -1510,7 +1440,6 @@ body.no-scroll { overflow: hidden; }
 .chip[aria-selected="true"] .chip-count { background: var(--canvas); color: var(--outline); }
 
 /* 정렬 버튼 / 검색 입력 / 버튼 / 토글: 캡슐 + 검정 2px */
-.sort-btn { border: 2px solid var(--outline); }
 .search-input { border: 2px solid var(--outline); border-radius: var(--r-pill); }
 .search-input:focus { border-color: var(--coral); box-shadow: 0 0 0 3px rgba(232, 93, 78, 0.18); }
 .btn-github, .btn-theme { border: 2px solid var(--outline); }
@@ -1520,19 +1449,18 @@ body.no-scroll { overflow: hidden; }
 .library-title { margin: 0 0 18px; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1.25; letter-spacing: -0.8px; color: var(--ink); }
 @media (max-width: 760px) { .library-title { font-size: 24px; } }
 .library-title { margin-bottom: 6px; }
-.library-lead { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.library-lead { margin: 0 0 40px; font-size: 15px; line-height: 1.6; color: var(--muted); }
 .library-lead button, .query-bar button { padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .library-lead button:focus-visible, .query-bar button:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .query-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0 0 24px; padding: 12px 18px; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface-card); border: 2px solid var(--outline); border-radius: 16px; }
-.query-bar[hidden], .gallery-toolbar[hidden] { display: none; }
+.query-bar[hidden] { display: none; }
 .query-bar button { flex: none; }
 .sr-note { margin: 0; padding: 10px 16px; font-size: 13px; color: var(--muted); border-bottom: 1px solid var(--hairline); }
-.toolbar-note { font-size: 13px; color: var(--muted); }
 .more-cards { display: none; width: 100%; margin-top: 14px; padding: 13px 20px; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink); background: var(--surface-card); border: 2px solid var(--outline); border-radius: var(--r-pill); cursor: pointer; }
 .more-cards:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 @media (max-width: 640px) {
   .more-cards { display: block; }
-  .is-short-4 .card:nth-child(n+5), .is-short-10 .card:nth-child(n+11) { display: none; }
+  .is-short-4 .card:nth-child(n+5) { display: none; }
 }
 
 /* 히어로 eyebrow: 라임 캡슐 + 미세 회전 */
@@ -1579,7 +1507,6 @@ body.no-scroll { overflow: hidden; }
   .viz-bar { justify-content: space-between; padding: 0 8px 8px; }
 }
 .m-related a { border: 2px solid var(--outline); }
-.m-ratings { border: 2px solid var(--outline); }
 .m-stage .viz { border: 2px solid var(--outline); }
 
 /* 모달 상단 카테고리/번호 pill 버튼 */
