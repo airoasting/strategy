@@ -1584,7 +1584,7 @@ body.no-scroll { overflow: hidden; }
 .gs-step[aria-current] { background: var(--outline); color: var(--canvas); }
 .gs-num { flex: none; font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1; }
 
-.gs-stage { position: relative; height: 360px; overflow: hidden; --px: 0; --py: 0; }
+.gs-stage { position: relative; height: 360px; overflow: hidden; overflow: clip; --px: 0; --py: 0; }
 .gs-stage::after {
   content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 6px;
   background: var(--coral); transform: scaleX(0); transform-origin: left;
